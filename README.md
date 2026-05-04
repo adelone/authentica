@@ -1,18 +1,43 @@
-# Task API
+# Product API with Redis Cache
 
-REST API для управления задачами на Laravel
+REST API для управления продуктами с кэшированием через Redis
 
-## API Endpoints
+## Требования
 
-- `GET /api/tasks` - список задач
-- `POST /api/tasks` - создать задачу
-- `GET /api/tasks/{id}` - получить задачу
-- `PUT /api/tasks/{id}` - обновить задачу
-- `DELETE /api/tasks/{id}` - удалить задачу
+- Docker & Docker Compose
 
-## Запуск
+### Используемые технологии
 
-```bash
+- Laravel 13
+- MySQL 8.0
+- Redis
+- Laravel Sanctum (аутентификация)
+- Docker
+
+## Инструкция по запуску
+
+### 1. Клонировать репозиторий
+
+git clone https://github.com/adelone/authentica.git
+cd authentica
+git checkout products-api
+
+### 2. Запустить контейнеры
+
 docker compose up -d
+
+### 3. Установить зависимости
+
 docker exec laravel_php composer install
-docker exec laravel_php php artisan migrate
+
+### 4. Выполнить миграции и сиды
+
+docker exec laravel_php php artisan migrate --seed
+
+### 5. Сгенерировать тестовый токен для проверки функционала, доступного только аутентифицированному пользователю
+
+docker exec laravel_php php artisan app:create-test-token
+
+## Тестирование кэша
+
+docker exec laravel_php php artisan test --filter=ProductCacheTest
